@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Math (even elementary) is fun! – Meijun Zhu</title>
+<meta name="description" content="Meijun Zhu's books and writing on elementary math education: Introductory Algebra, Geometry and Proofs, Precalculus, and more.">
+<style>
+  :root {
+    --ink:#1c2330; --muted:#5b6577; --navy:#14213d;
+    --crimson:#9e1b32; --teal:#1b8a8f; --gold:#e8a923; --indigo:#4f46e5; --green:#3f9a3a; --pink:#d6336c;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255,183,77,.45), transparent 38%),
+      radial-gradient(circle at 92% 8%, rgba(129,140,248,.45), transparent 40%),
+      radial-gradient(circle at 85% 55%, rgba(244,114,182,.35), transparent 40%),
+      radial-gradient(circle at 10% 85%, rgba(45,212,191,.40), transparent 42%),
+      linear-gradient(160deg,#fff1e0 0%,#fde7f3 35%,#e4e9ff 65%,#dcf7ef 100%);
+    background-attachment:fixed;
+  }
+  a { color:var(--crimson); text-decoration:none; }
+  a:hover, a:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
+
+  header.site {
+    position:sticky; top:0; z-index:10; background:rgba(255,255,255,.82); backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(20,33,61,.1);
+  }
+  header.site .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
+  .brand { font-family:Georgia,serif; font-weight:700; color:var(--navy); white-space:nowrap; flex:none; }
+  .brand:hover { text-decoration:none; }
+  nav { display:flex; gap:2px; overflow-x:auto; min-width:0; }
+  nav a { color:var(--muted); font-size:.92rem; padding:6px 10px; border-radius:999px; white-space:nowrap; }
+  nav a:hover { background:rgba(158,27,50,.1); color:var(--crimson); text-decoration:none; }
+
+  .hero {
+    margin:28px 0 8px; padding:40px 32px; border-radius:20px; color:#fff; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#14213d 0%,#3b2a8c 55%,#d6336c 120%);
+    box-shadow:0 14px 40px rgba(20,33,61,.25);
+  }
+  .hero::after {
+    content:""; position:absolute; right:-70px; top:-70px; width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,169,35,.55), transparent 70%);
+  }
+  .hero h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.9rem,5.5vw,2.9rem); line-height:1.15; margin:0 0 14px; position:relative; z-index:1; }
+  .hero p { margin:0; max-width:640px; color:#eef0fb; font-size:1.05rem; position:relative; z-index:1; }
+  .hero .stamp { margin-top:14px; font-size:.9rem; color:#ffd98a; }
+
+  section { padding:28px 0 6px; }
+  h2 {
+    font-family:Georgia,serif; font-size:1.55rem; color:var(--navy); margin:0 0 18px;
+    display:flex; align-items:center; gap:12px;
+  }
+  h2::before { content:""; width:30px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--crimson),var(--gold)); }
+
+  .card {
+    background:rgba(255,255,255,.92); border-radius:16px; padding:22px 24px; margin-bottom:18px;
+    border-left:6px solid var(--accent, var(--crimson)); box-shadow:0 6px 22px rgba(20,33,61,.08);
+  }
+  .card.crimson { --accent:var(--crimson); } .card.teal { --accent:var(--teal); }
+  .card.gold { --accent:var(--gold); } .card.indigo { --accent:var(--indigo); }
+  .card.green { --accent:var(--green); } .card.pink { --accent:var(--pink); }
+  .card h3 { margin:0 0 10px; font-size:1.2rem; color:var(--navy); }
+  .card h3 small { font-weight:500; color:var(--accent); font-size:.85em; }
+  .card p { margin:0 0 10px; }
+
+  .card.book { display:grid; grid-template-columns:170px 1fr; gap:22px; align-items:start; }
+  .card.book .cover { display:block; border-radius:10px; overflow:hidden; box-shadow:0 8px 22px rgba(20,33,61,.28); transition:transform .2s; line-height:0; }
+  .card.book .cover:hover { transform:translateY(-3px) rotate(-1deg); }
+  .card.book .cover img { width:100%; height:auto; display:block; background:#e9ecf5; }
+  ul.rows { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px; }
+  ul.rows.nested { margin-top:6px; }
+  .rows li { margin:0; }
+  .topic { display:block; font-size:.88rem; color:var(--muted); margin:0 0 3px; }
+  a.row {
+    display:block; padding:10px 14px; border-radius:10px; color:var(--ink); font-weight:500;
+    background:color-mix(in srgb, var(--accent, var(--crimson)) 9%, white);
+    border:1px solid color-mix(in srgb, var(--accent, var(--crimson)) 25%, white);
+    transition:transform .15s, box-shadow .15s;
+  }
+  a.row:hover, a.row:focus-visible { text-decoration:none; transform:translateY(-1px); box-shadow:0 4px 12px rgba(20,33,61,.12); color:var(--accent, var(--crimson)); }
+
+  .timeline { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+  .timeline li { display:grid; grid-template-columns:110px 1fr; gap:16px; }
+  .date {
+    font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; font-size:.95rem; padding-top:2px;
+  }
+
+  footer { margin-top:30px; padding:26px 0 40px; background:var(--navy); color:#b9c4da; font-size:.9rem; border-top:4px solid var(--gold); }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
+  footer a { color:#ffd98a; }
+
+  @media (max-width:600px) {
+    .hero { padding:28px 20px; border-radius:16px; }
+    .card { padding:18px; }
+    .card.book { grid-template-columns:1fr; }
+    .card.book .cover { max-width:220px; margin:0 auto; }
+    .timeline li { grid-template-columns:1fr; gap:2px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">&larr; Meijun Zhu</a>
+    <nav aria-label="Sections">
+      <a href="#books">Books</a>
+      <a href="#updates">Updates</a>
+      <a href="#thoughts">Thoughts</a>
+      <a href="#chinese">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Math (even elementary) is fun!</h1>
+    <p>The Introductory Algebra book was written on some notes for my daughter before she started 4th grade. It shall help anyone that needs a quick grasp of basic algebraic concepts. If you like the book, please spread the words.</p>
+    <p class="stamp">4-9-2019</p>
+  </div>
+
+  <section id="books">
+    <h2>Books</h2>
+      <article class="card book crimson">
+        <a class="cover" href="https://www.amazon.com/dp/B0D21M9R57"><img src="https://img1.wsimg.com/isteam/ip/16a63f7c-e4d8-415a-8a68-6f884c4991f2/design-1.jpg/:/rs=w:480,m" alt="Introductory Algebra book standing on a table" loading="lazy"></a>
+        <div class="info">
+        <h3>Introductory Algebra <small>2nd edition</small></h3>
+        <p>Here is the self-publishing 2nd edition &ldquo;Introductory Algebra&rdquo; book. It may be hard for kids to read, but it shall be readable for anyone older than 18. :-)</p><p>With the help of Professor Lei Cai (who graduated from OU), we redesign the Introductory Algebra book.</p><p> For marketing inquiries, feel free to contact me, or send an email to <a href="mailto:everyone2academy@gmail.com">everyone2academy@gmail.com</a>. While you can purchase a copy on Amazon, please note that the print quality may not meet expectations. Please check our own book store below for better print quality but longer waiting period (about 4 weeks)</p>
+        <ul class="rows">
+<li><a class="row" href="https://www.amazon.com/dp/B0D21M9R57">The e-book</a></li>
+<li><a class="row" href="https://www.amazon.com/dp/B0D2NLPH4B/">The paperback</a></li>
+        </ul>
+        </div>
+      </article>
+      <article class="card book pink">
+        <a class="cover" href="https://mthcnt.gumroad.com/l/everyone-algebra"><img src="https://img1.wsimg.com/isteam/ip/16a63f7c-e4d8-415a-8a68-6f884c4991f2/2026-ebook.png/:/rs=w:480,m" alt="Cover of Everyone&#x27;s Algebra: A Principle-Based Approach" loading="lazy"></a>
+        <div class="info">
+        <h3>Everyone&rsquo;s Algebra <small>A Principle-Based Approach</small></h3>
+        <p>This is the expansion of our algebra book. Ebook is available on Gumroad.</p>
+        <ul class="rows">
+<li><a class="row" href="https://mthcnt.gumroad.com/l/everyone-algebra">The e-book (Gumroad)</a></li>
+        </ul>
+ <ul class="rows">
+<li><a class="row" href="https://buy.stripe.com/7sY4gyeIo4XK7xZ5KH7IY00">The paperback book</a></li>
+        </ul>
+
+        </div>
+      </article>
+      <article class="card book teal">
+        <a class="cover" href="https://www.amazon.com/Introductory-Geometry-Proofs-Everyone-Institute-ebook/dp/B0D8R6V7DC/ref=tmm_kin_swatch_0?_encoding=UTF8&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.9_Auc09r-2j1rCxVq-EwsJWM0yVI_2fy_D6T1hxxRC_GjHj071QN20LucGBJIEps.dvKcJ0AAoEmGLxTReOOz1QggxjOETXzEug0DeQO4xpI&amp;qid=1721838102&amp;sr=1-1"><img src="https://img1.wsimg.com/isteam/ip/16a63f7c-e4d8-415a-8a68-6f884c4991f2/Geometry-cover-website.png/:/rs=w:480,m" alt="Cover of Introductory Geometry and Proofs" loading="lazy"></a>
+        <div class="info">
+        <h3>Introductory Geometry and Proofs <small>1st edition</small></h3>
+        <p>With the help of Prof. Lei Cai, we finally publish this book in July, 2024.</p><p>For marketing inquiries, feel free to contact me, or send an email to <a href="mailto:everyone2academy@gmail.com">everyone2academy@gmail.com</a>. While you can purchase a copy on Amazon, please note that the print quality may not meet expectations. Please check our own book store below for better print quality but longer waiting period (about 4 weeks)</p>
+        <ul class="rows">
+<li><a class="row" href="https://www.amazon.com/Introductory-Geometry-Proofs-Everyone-Institute-ebook/dp/B0D8R6V7DC/ref=tmm_kin_swatch_0?_encoding=UTF8&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.9_Auc09r-2j1rCxVq-EwsJWM0yVI_2fy_D6T1hxxRC_GjHj071QN20LucGBJIEps.dvKcJ0AAoEmGLxTReOOz1QggxjOETXzEug0DeQO4xpI&amp;qid=1721838102&amp;sr=1-1">The e-book</a></li>
+<li><a class="row" href="https://www.amazon.com/Introductory-Geometry-Proofs-Everyone-Institute/dp/B0D8Q1QGCJ/ref=tmm_pap_swatch_0?_encoding=UTF8&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.9_Auc09r-2j1rCxVq-EwsJWM0yVI_2fy_D6T1hxxRC_GjHj071QN20LucGBJIEps.dvKcJ0AAoEmGLxTReOOz1QggxjOETXzEug0DeQO4xpI&amp;qid=1721838102&amp;sr=1-1">The paperback</a></li>
+
+        </ul>
+        </div>
+      </article>
+      <article class="card book gold">
+        <a class="cover" href="https://www.amazon.com/Precalculus-Bridge-College-Meijun-Zhu-ebook/dp/B0F8JD3V8K/ref=tmm_kin_swatch_0"><img src="https://img1.wsimg.com/isteam/ip/16a63f7c-e4d8-415a-8a68-6f884c4991f2/Kindle-cover-2nd-edition.jpg/:/rs=w:480,m" alt="Cover of Precalculus: Bridge to College Math" loading="lazy"></a>
+        <div class="info">
+        <h3>Precalculus</h3>
+        <p>The 1st edition of our third book: Precalculus is now available.</p><p>For marketing inquiries, feel free to contact me, or send an email to <a href="mailto:everyone2academy@gmail.com">everyone2academy@gmail.com</a>. While you can purchase a copy on Amazon, please note that the print quality may not meet expectations.</p><p>The 2nd edition (a slightly expensive) of our third book: Precalculus is now available.</p>
+        <ul class="rows">
+<li><a class="row" href="https://www.amazon.com/Precalculus-Bridge-College-Meijun-Zhu-ebook/dp/B0F8JD3V8K/ref=tmm_kin_swatch_0">The ebook</a></li>
+<li><a class="row" href="https://www.amazon.com/Precalculus-College-Dr-Meijun-Zhu/dp/B0F6YNC8VC">The paperback</a></li>
+<li><a class="row" href="https://buy.stripe.com/7sY4gyeIo4XK7xZ5KH7IY00">The paperback book, our own book store</a></li>
+
+<li><a class="row" href="Algebra/Solutions-2-16-2025">Solutions to even numbered questions (these solutions will be added to the 2nd edition) 2/16/2025</a></li>
+<li><a class="row" href="Algebra/Cover2_F-中文">封面</a></li>
+<li><a class="row" href="Algebra/预微积分内容">中文版内容介绍</a></li>
+        </ul>
+        </div>
+      </article>
+      <article class="card book green">
+        <a class="cover" href="https://mthcnt.gumroad.com/l/VAO"><img src="https://img1.wsimg.com/isteam/ip/16a63f7c-e4d8-415a-8a68-6f884c4991f2/5e06a33f5aae099f61266523b60f013.jpg/:/rs=w:480,m" alt="Cover of Vertical Algebraic Operation" loading="lazy"></a>
+        <div class="info">
+        <h3>Vertical Algebraic Operation</h3>
+        <p>This is for fun and innovation. (Question: is 667 a prime number?)</p>
+        <ul class="rows">
+<li><a class="row" href="https://mthcnt.gumroad.com/l/VAO">Get it on Gumroad</a></li>
+<li><a class="row" href="https://buy.stripe.com/7sY4gyeIo4XK7xZ5KH7IY00">The paperback book, our own book store</a></li>
+
+        </ul>
+        </div>
+      </article>
+
+
+
+
+      <article class="card indigo">
+        
+        <div class="info">
+        <h3>Story of Complex Numbers</h3>
+        <p>I have written (as of Oct. 16, 2026) a short book on complex numbers. Here is the preface and first chapter.</p>
+        <ul class="rows">
+<li><a class="row" href="Algebra/Preface+Chapter-1.pdf">Story of Complex numbers 12/01/2026</a></li>
+        </ul>
+        </div>
+      </article>
+      <article class="card green">
+        
+        <div class="info">
+        <h3>Everyone Math Chinese edition <small>（诸子数学，中科大出版社）</small></h3>
+        
+        <ul class="rows">
+<li><a class="row" href="Algebra/代数-直营.jpg">代数中文版</a></li>
+<li><a class="row" href="Algebra/几何-直营.jpg">几何中文版</a></li>
+        </ul>
+        </div>
+      </article>
+  </section>
+
+  <section id="updates">
+    <h2>Updates</h2>
+    <div class="card pink">
+      <ul class="timeline">
+        <li><span class="date">8-30-2020</span><div>In the past year (September 2019&ndash;August 2020) I have taught local kids (6th graders) for 32 weeks, and some Chinese kids (online via CCtalk, from 4th grade to 6th grade. In Chinese, search 诸子数学) for 25 weeks. The results are very encouraging! My goal: starting from 4th to 6th grade, teach kids &ldquo;introductory Algebra&rdquo; (based on this book) first; after one year, teach kids &ldquo;Geometry and Proof&rdquo; (I have almost completed the writing of the book in Chinese. The English version shall be available by the end of this year (2020)); then, I can teach them Trigonometric functions (I shall finish my writing of this book before my retirement or maybe even before we beat the Covid-19!). Yes, after three years, these kids are ready to take Calculus class! Sound exciting? If you want your kids to participate in this movement, start to read <a href="#books">the books above</a>.</div></li>
+        <li><span class="date">9-26-2023</span><div>From December 2021&ndash;July 2022, I taught my hometown kids in person during the Covid-19 period. I did enjoy that experience, and hope to teach more kids in person in the future.</div></li>
+        <li><span class="date">7-24-2024</span><div>Finally, all three books in English are completed!</div></li>
+        <li><span class="date">02-14-2025</span><div>I used my sabbatical leave to teach local middle school and high school students in Boston area (Classroom: 240 Bedford st. Lexington, MA. Thanks to Dr. John Zhu who generously offers the classrooms for us to conduct our practice). It goes very well! Check out <a href="https://everyone-math.com/">everyone-math.com</a>!</div></li>
+        <li><span class="date">01-30-2026</span><div>Back to OU on Fall, 2025. But our action on improving elementary math education is going on.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="thoughts">
+    <h2>Thoughts about elementary math training <small style="font-size:.6em;color:#5b6577;font-weight:500">@ Meijun Zhu</small></h2>
+    <div class="card indigo">
+      <ul class="rows">
+        <li><span class="topic">After talking with Prof. H.H. Wu, I believe: it is time to call out the First Principles for Algebra now (Sept. 8, 2025)</span><a class="row" href="Algebra/Basic rules.pdf">First Principles for Algebra!</a></li>
+        <li><span class="topic">Chaos in US elementary math education</span><a class="row" href="Algebra/The Chaos.pdf">The Chaos!</a></li>
+        <li><span class="topic">Common ground in elementary math education</span><a class="row" href="Algebra/Ground.pdf">The common ground!</a></li>
+        <li><span class="topic">Fraction</span><a class="row" href="Algebra/First-Barrier.pdf">First major barrier</a></li>
+        <li><span class="topic">Do not introduce repeating decimal before Precalculus, you agree?</span><a class="row" href="Algebra/repeating.pdf">What on the earth is a repeating decimal?</a></li>
+        <li><span class="topic">Solving equations -1</span><a class="row" href="Algebra/Solving equations-1.pdf">Properties of equality</a></li>
+        <li><span class="topic">Factorizing polynomials</span><a class="row" href="Algebra/factorization-11-15-2023.pdf">New way to practice for factorizing polynomials</a></li>
+        <li><span class="topic">Solving equation -2</span><a class="row" href="Algebra/Solving quadratic equations-1.pdf">The logic in solving quadratic equations</a></li>
+        <li><span class="topic">Solving equation -3</span><a class="row" href="Algebra/Solving quadratic equations-2.pdf">Solving quadratic equations in real number field --- quadratic formula</a></li>
+        <li><span class="topic">Solving equation -4</span><a class="row" href="Algebra/Solving quadratic equations-3.pdf">Solving quadratic equations in complex number field --- Fundamental Theorem of Algebra and Vieta&#x27;s formula</a></li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>Here are some new writing that I posted on Chinese XHS (September 8, 2025)</h3>
+      <ul class="rows">
+        <li><a class="row" href="Algebra/Quadratic equations-1.pdf">Amazing quadratic equations-1: How can solving a quadratic equation inspire us to expand the number fields? How can we prove the Fundamental Theorem of Algebra for quadratic equations?</a></li>
+        <li><a class="row" href="Algebra/Quadratic equations-2.pdf">Amazing quadratic equations-2: The reason that I do not like the quadratic formula.</a></li>
+        <li><a class="row" href="Algebra/Why cube root of -1 is a bad notation.pdf">3rd order equations: Why cube root of -1 is a bad notation</a></li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <ul class="rows">
+        <li><span class="topic">-1=1？</span><a class="row" href="Algebra/-1=1-English.pdf">-1=1？ What goes wrong?</a></li>
+        <li><span class="topic">Let&#x27;s vote!</span><a class="row" href="Algebra/Let&#x27;s vote!.pdf">Relevant or not?</a></li>
+        <li><span class="topic">Tired of reading? Here is our YouTube channel</span><a class="row" href="https://www.youtube.com/@magicnumber3946">Everyone-Math Institute</a></li>
+        <li><span class="topic">You can also hear the discussion on Spotify</span><a class="row" href="https://open.spotify.com/episode/3FSiC47eJSJgb27CdfFvSI?si=Z0i7qav8TwS8JRz32jeCsw">Everyone Math on Spotify</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="chinese" lang="zh">
+    <h2>诸子数学杂谈 <small style="font-size:.6em;color:#5b6577;font-weight:500">Chinese writing</small></h2>
+    <div class="card crimson">
+      <ul class="rows">
+        <li><span class="topic">竖式运算</span><a class="row" href="Algebra/Chinese/竖式运算.pdf">计算器没有运算里的结构---享受竖式运算</a></li>
+        <li><span class="topic">中文特殊的计数单位：万，亿， 兆</span><a class="row" href="Algebra/Chinese/一兆是多少？.pdf">一兆是多少？</a></li>
+        <li><span class="topic">数学学习的第一个大障碍</span><a class="row" href="Algebra/Chinese/数学学习的第一个大障碍.pdf">分数运算的原理</a></li>
+        <li><span class="topic">别在教微积分前教循环小数，好吗？</span><a class="row" href="Algebra/Chinese/循环小数.pdf">循环小数，到底是个什么？</a></li>
+        <li><span class="topic">余数游戏</span><a class="row" href="Algebra/Chinese/恒等式看余数的游戏.pdf">恒等式看余数的游戏</a></li>
+        <li><span class="topic">长方形的面积公式</span><a class="row" href="Algebra/Chinese/长方形的面积公式.pdf">长方形的面积公式怎么来的？</a></li>
+        <li><span class="topic">解方程的规矩</span><a class="row" href="Algebra/Chinese/解方程的规矩.pdf">解代数方程的法则</a></li>
+        <li><span class="topic">为什么不喜欢（-8）^{1/3}的记号</span><a class="row" href="Algebra/Chinese/算术平方根，那算术立方根呢？.pdf">算术平方根，那算术立方根呢？</a></li>
+        <li><span class="topic">-1=1吗？</span><a class="row" href="Algebra/Chinese/-1=1吗？.pdf">-1=1吗？</a></li>
+        <li><span class="topic">2021是个质数吗？</span><a class="row" href="Algebra/Chinese/速算.pdf">速算</a></li>
+        <li><span class="topic">贾宪三角， 杨辉三角，亦或Pascal Triangle?</span><a class="row" href="Algebra/Chinese/贾宪三角形.pdf">贾宪三角形</a></li>
+        <li class="group"><span class="topic">解一元二次方程</span><ul class="rows nested">
+          <li><a class="row" href="Algebra/Chinese/一元二次方程之一.pdf">一元二次方程解法的逻辑</a></li>
+          <li><a class="row" href="Algebra/Chinese/一元二次方程之二.pdf">有理数域上的解</a></li>
+          <li><a class="row" href="Algebra/Chinese/一元二次方程-3.pdf">复数域上的解： 代数基本定理及韦达公式</a></li>
+        </ul></li>
+        <li><span class="topic">投票！</span><a class="row" href="Algebra/Chinese/投票！.pdf">投票，还是不投票？这不应该是问题</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">Meijun Zhu</a> · Everyone Math Institute</span>
+    <span><a href="http://www.freevisitorcounters.com">Counters</a></span>
+  </div>
+</footer>
+
+<script type="text/javascript" src="https://www.freevisitorcounters.com/auth.php?id=bc1f285d4f6e20fcad57821b64242ad0efd10238"></script>
+<script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/512695/t/5"></script>
+</body>
+</html>
